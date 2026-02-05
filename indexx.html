@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Notes App</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* Night Background */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #020111, #191621);
+  overflow-x: hidden;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+/* Sparkles */
+.sparkle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 10px white, 0 0 20px white;
+  animation: fall linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(-10px);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+/* Keep Notes Content Above Sparkles */
+.container,
+#notesContainer,
+h1 {
+  position: relative;
+  z-index: 1;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Notes App</h1>
+
+<div class="container">
+    <textarea id="noteInput" placeholder="Write your note here..."></textarea>
+    <button onclick="addNote()">Add Note</button>
+</div>
+
+<div id="notesContainer"></div>
+
+<script src="script.js"></script>
+
+<script>
+// Sparkle Animation
+function createSparkle() {
+  const sparkle = document.createElement("div");
+  sparkle.classList.add("sparkle");
+
+  sparkle.style.left = Math.random() * window.innerWidth + "px";
+  sparkle.style.animationDuration = 2 + Math.random() * 3 + "s";
+
+  document.body.appendChild(sparkle);
+
+  setTimeout(() => sparkle.remove(), 5000);
+}
+
+setInterval(createSparkle, 150);
+</script>
+
+</body>
+</html>
